@@ -2,8 +2,8 @@
 Your project's description...
 
 ## Environments
-- Preview: https://main--{repo}--{owner}.aem.page/
-- Live: https://main--{repo}--{owner}.aem.live/
+- Preview: https://main--dec-aem-ue--acematthewaguilon.aem.page/
+- Live: https://main--dec-aem-ue--acematthewaguilon.aem.live/
 
 ## Documentation
 
