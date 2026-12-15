@@ -1,5 +1,0 @@
-mountpoints:
-  /:
-    url: "https://author-p247154-e2429133.adobeaemcloud.com/bin/franklin.delivery/acematthewaguilon/dec-aem-ue/main"
-    type: "markup"
-    suffix: ".html"
