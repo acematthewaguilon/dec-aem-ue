@@ -22,8 +22,8 @@
   --link-hover-color: black; /* Base hover color */
 
   /* fonts */
-  --body-font-family: 'Source Sans Pro', source-sans-pro-normal-400-fallback, sans-serif; /* Heading font */
-  --heading-font-family: 'Asar', asar-normal-400-fallback, sans-serif; /* Body font */
+  --body-font-family: 'Source Sans Pro', sans-serif; /* Heading font */
+  --heading-font-family: 'Asar', sans-serif; /* Body font */
 
   /* body sizes */
   --body-font-size-m: 22px;
