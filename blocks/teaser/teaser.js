@@ -11,6 +11,10 @@ function getOptions(block) {
   return [...block.classList].filter((c) => !['block', 'teaser'].includes(c));
 }
 
+function getBackgroundColor(block) {
+  return [...block.classList].filter((c) => ['red', 'blue', 'green'].includes(c));
+}
+
 /**
 * Adds a zoom effect to image using event listeners.
 *
@@ -58,6 +62,10 @@ export default function decorate(block) {
   } else if (!getOptions(block)) {
     /* For the default option, add the image-wrapper to the picture element to support CSS */
     block.querySelector('picture').classList.add('image-wrapper');
+  }
+
+  if (getBackgroundColor(block).length > 0) {
+    block.querySelector('.content').classList.add(getBackgroundColor(block)[0]);
   }
 
   addEventListeners(block);

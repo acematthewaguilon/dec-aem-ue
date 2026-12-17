@@ -44,6 +44,18 @@
         padding: 1.5rem 1.5rem 1rem;
         width: 80vw;
         max-width: 1200px;
+
+        &.red {
+            background-color: red;
+        }
+
+        &.blue {
+            background-color: blue;
+        }
+
+        &.green {
+            background-color: green;
+        }
   
         .title {
             font-size: var(--heading-font-size-xl);
