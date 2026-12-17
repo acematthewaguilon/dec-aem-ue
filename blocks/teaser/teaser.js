@@ -1,19 +1,6 @@
 /* /blocks/teaser/teaser.js */
 
-/**
- * Bock options are applied as classes to the block's DOM
- * element along side the `block` and `<block-name>` classes.
- *
- * @param {HTMLElement} block represents the block's' DOM element/tree
- * */
-function getOptions(block) {
-  // Get the block's classes, excluding 'block' and 'teaser'.
-  return [...block.classList].filter((c) => !['block', 'teaser'].includes(c));
-}
-
-function getBackgroundColor(block) {
-  return [...block.classList].filter((c) => ['red', 'blue', 'green'].includes(c));
-}
+const BACKGROUND_COLORS = ['red', 'blue', 'green'];
 
 /**
 * Adds a zoom effect to image using event listeners.
@@ -23,13 +10,15 @@ function getBackgroundColor(block) {
 * @param {HTMLElement} block represents the block's' DOM tree
 */
 function addEventListeners(block) {
-  block.querySelector('.button').addEventListener('mouseover', () => {
-    block.querySelector('.image').classList.add('zoom');
-  });
+  const button = block.querySelector('.button');
+  const image = block.querySelector('.image');
 
-  block.querySelector('.button').addEventListener('mouseout', () => {
-    block.querySelector('.image').classList.remove('zoom');
-  });
+  if (!button || !image) return;
+
+  button.addEventListener('mouseenter', () => image.classList.add('zoom'));
+  button.addEventListener('mouseleave', () => image.classList.remove('zoom'));
+  button.addEventListener('focus', () => image.classList.add('zoom'));
+  button.addEventListener('blur', () => image.classList.remove('zoom'));
 }
 
 /**
@@ -40,33 +29,30 @@ function addEventListeners(block) {
  * @param {HTMLElement} block represents the block's' DOM element/tree
  */
 export default function decorate(block) {
-/* This JavaScript makes minor adjustments to the block's DOM */
+  const content = block.querySelector(':scope > div:last-child');
+  const picture = block.querySelector('picture');
+  const image = block.querySelector('img');
+  const title = block.querySelector('h1, h2, h3, h4, h5, h6');
 
-  /* Common treatments for all options */
-  block.querySelector(':scope > div:last-child').classList.add('content');
-  block.querySelector('h1,h2,h3,h4,h5,h6').classList.add('title');
-  block.querySelector('img').classList.add('image');
+  if (content) content.classList.add('content');
+  if (title) title.classList.add('title');
+  if (image) image.classList.add('image');
 
   // Process each paragraph and mark it as text or terms-and-conditions
   block.querySelectorAll('p').forEach((p) => {
-    const innerHTML = p.innerHTML?.trim();
-    if (innerHTML?.startsWith('Terms and conditions:')) {
+    if (p.textContent.trim().startsWith('Terms and conditions:')) {
       p.classList.add('terms-and-conditions');
     }
   });
 
-  /* Conditional treatments for specific options */
-  if (getOptions(block).includes('side-by-side')) {
-    /* For side-by-side teaser, add the image-wrapper a higher-level div to support CSS */
-    block.querySelector(':scope > div:first-child').classList.add('image-wrapper');
-  } else if (!getOptions(block)) {
-    /* For the default option, add the image-wrapper to the picture element to support CSS */
-    block.querySelector('picture').classList.add('image-wrapper');
+  if (block.classList.contains('side-by-side')) {
+    block.querySelector(':scope > div:first-child')?.classList.add('image-wrapper');
+  } else {
+    picture?.classList.add('image-wrapper');
   }
 
-  if (getBackgroundColor(block).length > 0) {
-    block.querySelector('.content').classList.add(getBackgroundColor(block)[0]);
-  }
+  const backgroundColor = BACKGROUND_COLORS.find((color) => block.classList.contains(color));
+  if (backgroundColor && content) content.classList.add(backgroundColor);
 
   addEventListeners(block);
 }
