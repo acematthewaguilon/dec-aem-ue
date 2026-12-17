@@ -150,6 +150,18 @@
             text-justify: auto;
             hyphens: auto;
 
+            &.red {
+                background-color: red;
+            }
+
+            &.blue {
+                background-color: blue;
+            }
+
+            &.green {
+                background-color: green;
+            }
+
             p.terms-and-conditions {
                 border: solid var(--text-color);
                 border-width: 0;
